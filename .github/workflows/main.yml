@@ -1,0 +1,36 @@
+name: macOS CI on Apple Silicon M4 (Sequoia) with VNC
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  build:
+    runs-on: getmac-m4-sequoia   # label دقیق از GetMac برای macOS 15 Sequoia
+
+    env:
+      GETMAC_VNC: enabled         # فعال کردن VNC
+      VNC_PASSWORD: ${{ secrets.VNC_PASSWORD }} # رمز عبور امن برای VNC
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Show system info
+        run: |
+          echo "Running on Mac mini M4 with macOS 15 Sequoia"
+          system_profiler SPHardwareDataType
+          sw_vers
+
+      - name: Install dependencies
+        run: |
+          brew update
+          brew install cocoapods swiftlint # یا هر dependency پروژه
+
+      - name: Build project
+        run: xcodebuild -scheme MyApp -workspace MyApp.xcworkspace -sdk macosx clean build
+
+      - name: Run tests
+        run: xcodebuild test -scheme MyApp -workspace MyApp.xcworkspace -destination 'platform=macOS,arch=arm64'
