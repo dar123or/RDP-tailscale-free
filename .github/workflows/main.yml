@@ -8,7 +8,7 @@ on:
 
 jobs:
   build:
-    runs-on: getmac-m4-sequoia   # label دقیق از GetMac برای macOS 15 Sequoia
+    runs-on: macos-latest   # label دقیق از GetMac برای macOS 15 Sequoia
 
     env:
       GETMAC_VNC: enabled         # فعال کردن VNC
@@ -33,4 +33,4 @@ jobs:
         run: xcodebuild -scheme MyApp -workspace MyApp.xcworkspace -sdk macosx clean build
 
       - name: Run tests
-        run: xcodebuild test -scheme MyApp -workspace MyApp.xcworkspace -destination 'platform=macOS,arch=arm64'
+        run: xcodebuild test -scheme MyApp -workspace MyApp.xcworkspace -destination 'platform=macOS,arch=x86'
